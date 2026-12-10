@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce Planner – Planning, made calm.</title>
+<meta name="description" content="Workforce Planner is a desktop app for macOS and Windows for monthly workforce planning, staffing coverage, leave and clean PDF schedules. Offline, no account, no cloud.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#fff;--alt:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--link:#0066cc;--btn:#0071e3;--btn-h:#0077ed;--line:#d2d2d7;--card:#fff;--nav:rgba(255,255,255,.8);--shadow:0 30px 60px -20px rgba(0,0,0,.25);
+--u:#C5DBEF;--g:#CCE3C6;--d:#E0D5ED;--s:#D8E9E8;--v:#F9DFA0;--x:#E6E6EA}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--alt:#161617;--ink:#f5f5f7;--mut:#a1a1a6;--link:#2997ff;--line:#424245;--card:#1d1d1f;--nav:rgba(22,22,23,.8);--shadow:0 30px 60px -20px rgba(0,0,0,.8);--x:#2c2c2e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;margin:0}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #0071e3;outline-offset:3px;border-radius:6px}
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(128,128,128,.22)}
+nav .w{display:flex;align-items:center;height:48px;gap:26px;max-width:1024px}
+.merk{font-weight:600;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px;margin-right:auto}.merk:hover{text-decoration:none}.merk img{width:22px;height:22px}
+nav .links{display:flex;gap:26px}nav .links a{font-size:12px;color:var(--ink);opacity:.8}nav .links a:hover{opacity:1;text-decoration:none}
+@media (max-width:640px){nav .links{display:none}}
+.taal{display:flex;border:1px solid var(--line);border-radius:980px;overflow:hidden;font-size:12px}
+.taal button{background:none;border:0;color:var(--ink);padding:3px 10px;cursor:pointer;font:inherit;opacity:.65}.taal button[aria-pressed=true]{background:var(--ink);color:var(--bg);opacity:1}
+.knop{display:inline-block;background:var(--btn);color:#fff;border-radius:980px;padding:12px 22px;font-size:17px;line-height:1.18;text-decoration:none!important;border:0;cursor:pointer}.knop:hover{background:var(--btn-h)}
+.chev::after{content:" ›";font-size:1.1em}
+.hero{text-align:center;padding:64px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(40px,8vw,80px);line-height:1.05;letter-spacing:-.03em;margin:0 auto 14px;max-width:860px}
+.hero .sub{font-size:clamp(19px,2.6vw,28px);line-height:1.2;margin:0 auto 26px;max-width:720px;font-weight:400;letter-spacing:-.015em}
+.cta{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap}.cta .l{font-size:21px}
+.versie{font-size:14px;color:var(--mut);margin:16px 0 0;min-height:1.5em}
+/* illustratief venster, geen echte schermafbeelding */
+.stage{margin:48px auto 0;max-width:940px;padding:0 22px}
+.venster{background:var(--card);border-radius:14px 14px 0 0;box-shadow:var(--shadow);border:1px solid rgba(128,128,128,.25);border-bottom:0;text-align:left}
+.balk{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--alt);border-radius:14px 14px 0 0}
+.balk i{width:12px;height:12px;border-radius:50%;display:block}.balk i:nth-child(1){background:#ff5f57}.balk i:nth-child(2){background:#febc2e}.balk i:nth-child(3){background:#28c840}
+.balk span{margin:0 auto;font-size:12px;color:var(--mut);transform:translateX(-24px)}
+.plan{padding:26px 28px 30px;overflow:hidden}
+.plan h4{margin:0;font-size:22px;letter-spacing:-.01em}.plan small{display:block;color:var(--mut);font-size:11px;letter-spacing:.06em;margin:2px 0 18px}
+.rooster{display:grid;grid-template-columns:86px repeat(20,minmax(0,1fr));gap:4px 3px;font-size:12px;align-items:center}
+.rooster .n{font-weight:600;font-size:13px}.rooster .h{color:var(--mut);font-size:10px;text-align:center}
+.rooster b{height:24px;border-radius:5px;display:block;background:var(--x)}
+.rooster b.u{background:var(--u)}.rooster b.g{background:var(--g)}.rooster b.d{background:var(--d)}.rooster b.s{background:var(--s)}.rooster b.v{background:var(--v)}.rooster b.e{background:transparent;border:1px dashed var(--line)}
+.rooster .c{color:var(--mut);text-align:center;font-size:11px}.rooster .c.k{color:#c0392b;font-weight:600}
+section{padding:96px 0}section.alt{background:var(--alt)}
+.kop{text-align:center;margin-bottom:52px}
+.kop h2{font-size:clamp(32px,5.6vw,56px);line-height:1.07;letter-spacing:-.03em;margin-bottom:12px}
+.kop p{font-size:clamp(19px,2.4vw,24px);line-height:1.25;color:var(--mut);max-width:720px;margin:0 auto}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tegel{background:var(--card);border-radius:24px;padding:30px 28px}section:not(.alt) .tegel{background:var(--alt)}
+.tegel .ico{color:var(--btn);margin-bottom:14px}.tegel .ico svg{width:30px;height:30px}
+.tegel h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}.tegel p{margin:0;color:var(--mut);font-size:16px;line-height:1.4}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.dk{background:var(--card);border-radius:24px;padding:32px 28px;text-align:center;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dk.uit{border-color:var(--btn)}.dk h3{font-size:24px;letter-spacing:-.02em}.dk p{margin:0 0 14px;color:var(--mut);font-size:15px}.dk .knop{margin-top:auto}.grootte{font-size:13px;color:var(--mut);min-height:1.3em}
+.noot{max-width:720px;margin:28px auto 0;text-align:center;color:var(--mut);font-size:15px}
+.acc{max-width:780px;margin:0 auto 8px}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-size:19px;font-weight:600;letter-spacing:-.015em;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p,details ol{margin:0 0 20px;color:var(--mut);font-size:17px}details ol{padding-left:22px}details li{margin:8px 0}
+.verberg{display:none}
+pre#nieuw{white-space:pre-wrap;font:inherit;color:var(--mut);max-width:720px;margin:0 auto}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color:var(--mut)}footer .w{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.r{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.r.zicht{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="w">
+  <a class="merk" href="#top"><img src="icon.png" alt="">Workforce Planner</a>
+  <div class="links">
+    <a href="#features" data-nl="Functies">Features</a>
+    <a href="#download">Download</a>
+    <a href="#install" data-nl="Installeren">Install</a>
+    <a href="#faq" data-nl="Vragen">FAQ</a>
+  </div>
+  <div class="taal" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="nl" aria-pressed="false">NL</button></div>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+  <div class="w">
+    <h1 data-nl="Planning, rustig geregeld.">Planning, made calm.</h1>
+    <p class="sub" data-nl="Maandplanning, bezetting, verlof en een strakke PDF voor je team. Op je eigen computer, zonder account en zonder cloud.">Monthly schedules, staffing coverage, leave and a clean PDF for your team. On your own computer, no account, no cloud.</p>
+    <div class="cta">
+      <a class="knop" id="hoofdknop" href="#download">Download</a>
+      <a class="l chev" href="#features" data-nl="Meer weten">Learn more</a>
+    </div>
+    <p class="versie" id="versie" aria-live="polite"></p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="venster">
+      <div class="balk"><i></i><i></i><i></i><span>Workforce Planner</span></div>
+      <div class="plan">
+        <h4>MAART 2027</h4><small>VOORBEELD · PLANNING</small>
+        <div class="rooster" id="rooster"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features" class="alt">
+  <div class="w">
+    <div class="kop r">
+      <h2 data-nl="Alles voor de planning. Niets te veel.">Everything for the schedule. Nothing more.</h2>
+      <p data-nl="Geen spreadsheet meer bijhouden, maar een planning die meedenkt.">Stop maintaining a spreadsheet. Get a schedule that thinks along.</p>
+    </div>
+    <div class="tegels">
+      <div class="tegel r"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3 data-nl="Maand in één oogopslag">The month at a glance</h3><p data-nl="Medewerkers links, dagen rechts, weeknummers erboven. Typ een code, sleep over dagen, kopieer een week. Alles wordt direct opgeslagen.">People on the left, days across, ISO weeks on top. Type a code, drag across days, copy a week. Everything saves instantly.</p></div>
+      <div class="tegel r"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3 data-nl="Bezetting bewaakt">Coverage, watched</h3><p data-nl="Per locatie zie je direct hoeveel mensen er zijn, tegen openingstijden en minimale bezetting. Tekorten springen eruit, met uitleg.">See staffing per location at once, against opening hours and minimum staffing. Shortfalls stand out, with an explanation.</p></div>
+      <div class="tegel r"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+        <h3 data-nl="Verlof dat klopt">Leave that adds up</h3><p data-nl="Saldi per jaar, deeldagen in uren, statussen van aangevraagd tot opgenomen. Restant nu en na gepland verlof, zonder dubbeltellingen.">Yearly balances, part days in hours, statuses from requested to taken. Balance now and after planned leave, never counted twice.</p></div>
+      <div class="tegel r"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+        <h3 data-nl="PDF om te delen">A PDF worth sharing</h3><p data-nl="Een personeelsversie zonder vertrouwelijke gegevens en een managementversie met bezetting en verlof. A4 of A3, met voorbeeld.">A team version without confidential details and a management version with coverage and leave. A4 or A3, with preview.</p></div>
+      <div class="tegel r"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3 data-nl="Versies en audittrail">Versions and audit trail</h3><p data-nl="Publiceer een planning als vaste versie. Wijzigingen worden automatisch vastgelegd. Handig voor ISO 9001-documentbeheer.">Publish a schedule as a fixed version. Changes are logged automatically. Useful for ISO 9001 document control.</p></div>
+      <div class="tegel r"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3 data-nl="Van jou, op jouw computer">Yours, on your computer</h3><p data-nl="Eén lokale database met automatische back-ups. Geen account, geen tracking, geen abonnement. Excel-import met voorbeeld.">One local database with automatic backups. No account, no tracking, no subscription. Excel import with preview.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="w">
+    <div class="kop r"><h2 data-nl="Downloaden.">Download.</h2><p data-nl="Gratis voor macOS en Windows.">For macOS and Windows.</p></div>
+    <div class="dl">
+      <div class="dk r" id="k-arm"><h3 data-nl="Mac met Apple-chip">Mac with Apple chip</h3><p>M1, M2, M3, M4 <span data-nl="en nieuwer">and later</span></p><span class="grootte" data-k="arm"></span><a class="knop" data-k="arm" href="https://github.com/AchimPieters/WorkforcePlanner-releases/releases/latest">Download .dmg</a></div>
+      <div class="dk r" id="k-x64"><h3 data-nl="Mac met Intel-chip">Mac with Intel chip</h3><p>macOS 12 <span data-nl="of nieuwer">or later</span></p><span class="grootte" data-k="x64"></span><a class="knop" data-k="x64" href="https://github.com/AchimPieters/WorkforcePlanner-releases/releases/latest">Download .dmg</a></div>
+      <div class="dk r" id="k-win"><h3>Windows</h3><p>Windows 10 <span data-nl="en">and</span> 11, 64-bit</p><span class="grootte" data-k="win"></span><a class="knop" data-k="win" href="https://github.com/AchimPieters/WorkforcePlanner-releases/releases/latest">Download .exe</a></div>
+    </div>
+    <p class="noot" data-nl="Niet zeker welke Mac je hebt? Kies  → Over deze Mac. Staat er ‘Chip Apple M…’, kies dan Apple-chip.">Not sure which Mac you have? Choose  → About This Mac. If it says ‘Chip Apple M…’, pick Apple chip.</p>
+    <div id="nieuw-sectie" class="verberg" style="margin-top:56px">
+      <div class="kop" style="margin-bottom:18px"><h2 style="font-size:28px"><span data-nl="Nieuw in versie">New in version</span> <span id="nieuw-versie"></span></h2></div>
+      <pre id="nieuw"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="w">
+    <div class="kop r"><h2 data-nl="Installeren.">Install.</h2><p data-nl="In een paar minuten klaar.">Ready in a few minutes.</p></div>
+    <div class="acc r">
+      <details id="d-mac"><summary>macOS</summary>
+        <ol data-nl="<li>Open het gedownloade <code>.dmg</code>-bestand en sleep <b>Workforce Planner</b> naar <b>Programma’s</b>.</li><li>Open de app de eerste keer via rechtsklik → <b>Open</b>. Zie je een melding dat de app niet geopend kan worden? Ga naar <b>Systeeminstellingen → Privacy en beveiliging</b> en klik onderaan op <b>Open toch</b>.</li><li>Kies bij de eerste start of je een profiel importeert, voorbeeldgegevens laadt of leeg begint.</li>"><li>Open the downloaded <code>.dmg</code> file and drag <b>Workforce Planner</b> to <b>Applications</b>.</li><li>Open the app the first time with right-click → <b>Open</b>. If you see a message that it cannot be opened, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b> at the bottom.</li><li>On first start, choose whether to import a profile, load sample data or start empty.</li></ol>
+      </details>
+      <details id="d-win"><summary>Windows</summary>
+        <ol data-nl="<li>Start het gedownloade <code>.exe</code>-bestand.</li><li>Toont Windows SmartScreen een waarschuwing, klik dan op <b>Meer informatie</b> en daarna op <b>Toch uitvoeren</b>.</li><li>Volg de installatie en start Workforce Planner vanuit het Startmenu.</li>"><li>Run the downloaded <code>.exe</code> file.</li><li>If Windows SmartScreen shows a warning, click <b>More info</b> and then <b>Run anyway</b>.</li><li>Follow the installer and start Workforce Planner from the Start menu.</li></ol>
+      </details>
+      <details><summary data-nl="Bijwerken">Updating</summary>
+        <p data-nl="De app meldt zelf wanneer er een nieuwe versie is (of kijk via Instellingen → Updates). Maak eerst een back-up. Je gegevens blijven staan; de database wordt zo nodig automatisch bijgewerkt.">The app tells you when a new version is available (or check under Settings → Updates). Make a backup first. Your data stays in place; the database is upgraded automatically when needed.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="w">
+    <div class="kop r"><h2 data-nl="Vragen.">Questions.</h2></div>
+    <div class="acc r">
+      <details><summary data-nl="Waar staan mijn gegevens?">Where is my data stored?</summary><p data-nl="Alleen op je eigen computer, in één database in je gebruikersmap, met back-ups in een map die je zelf kiest. De app stuurt geen planning- of personeelsgegevens naar internet; voor updates vraagt hij GitHub alleen of er een nieuwe versie is.">Only on your own computer, in one database in your user folder, with backups in a folder you choose. The app never sends schedules or personnel data to the internet; for updates it only asks GitHub whether a newer version exists.</p></details>
+      <details><summary data-nl="Moet ik online zijn?">Do I need to be online?</summary><p data-nl="Nee. Alles werkt offline. Internet is alleen nodig om op updates te controleren.">No. Everything works offline. Internet is only used to check for updates.</p></details>
+      <details><summary data-nl="Kan ik mijn bestaande Excel-planning overzetten?">Can I bring my existing Excel schedule?</summary><p data-nl="Ja. De importassistent leest medewerkers, planning, openingsdagen, evenementen en verlofsaldi. Je ziet eerst een voorbeeld, kiest zelf wat onduidelijke codes betekenen en kunt een proefimport doen. Het Excel-bestand wordt niet gewijzigd.">Yes. The import assistant reads people, assignments, opening days, events and leave balances. You see a preview first, decide what unclear codes mean and can do a dry run. The Excel file is never changed.</p></details>
+      <details><summary data-nl="Kan ik mijn eigen locaties, codes en kleuren gebruiken?">Can I use my own locations, codes and colours?</summary><p data-nl="Ja. Workforce Planner wordt blanco geleverd. Je stelt locaties, activiteiten, kleuren, openingstijden, minimale bezetting en feestdagsluitingen zelf in, en kunt dit als profiel overzetten naar een andere computer, zonder personeelsgegevens.">Yes. Workforce Planner ships blank. You set up locations, activities, colours, opening hours, minimum staffing and holiday closures yourself, and can move this as a profile to another computer, without personnel data.</p></details>
+      <details><summary data-nl="Worden medische gegevens opgeslagen?">Is medical information stored?</summary><p data-nl="Nee. Je kunt alleen een operationele afwezigheid vastleggen. In de personeelsplanning verschijnt die neutraal als ‘Afwezig’.">No. You can only record an operational absence. In the team schedule it appears neutrally as ‘Absent’.</p></details>
+      <details><summary data-nl="Maakt dit mijn organisatie ISO 9001-gecertificeerd?">Does this make my organisation ISO 9001 certified?</summary><p data-nl="Nee, software kan dat niet garanderen. Workforce Planner ondersteunt wel documentbeheer: versies, status, goedkeuring, publicatie en een audittrail.">No, software cannot guarantee that. Workforce Planner does support document control: versions, status, approval, publication and an audit trail.</p></details>
+      <details><summary data-nl="Waarom krijg ik een waarschuwing bij het installeren?">Why do I see a warning when installing?</summary><p data-nl="Workforce Planner is niet ondertekend door Apple of Microsoft, dus macOS en Windows waarschuwen de eerste keer. Download de app alleen via deze pagina of de releases-pagina en volg de installatiestappen hierboven.">Workforce Planner is not signed by Apple or Microsoft, so macOS and Windows warn the first time. Only download the app from this page or the releases page, and follow the installation steps above.</p></details>
+      <details><summary data-nl="Hoe ga ik over naar een nieuwe computer?">How do I move to a new computer?</summary><p data-nl="Maak in Instellingen → Back-ups een export, installeer Workforce Planner op de nieuwe computer en kies daar Herstellen uit bestand.">Export a backup under Settings → Backups, install Workforce Planner on the new computer and choose Restore from file there.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <span>© 2026 Achim Pieters</span>
+  <span><a href="https://github.com/AchimPieters/WorkforcePlanner-releases/releases" data-nl="Alle versies">All releases</a></span>
+</div></footer>
+
+<script>
+(function () {
+  // illustratief rooster
+  var R = document.getElementById('rooster');
+  var dagen = ['Ma','Di','Wo','Do','Vr','Za','Zo'], rijen = [
+    ['Anna',  'u u u u u . . u u u u u . . u u v v v . .'],
+    ['Bram',  'g g g g . . . g g g g . . . g g g g . . .'],
+    ['Chris', '. d d d d . . . d d d d . . . d d d d . .'],
+    ['Daan',  'g u g u u . . u g u g u . . g u g u u . .'],
+    ['Eva',   '. g . g . . . . g . g . . . . s s . g . .']
+  ];
+  var html = '<span></span>';
+  for (var i = 0; i < 20; i++) html += '<span class="h">' + dagen[(i + 0) % 7] + '<br>' + (i + 1) + '</span>';
+  rijen.forEach(function (r) {
+    html += '<span class="n">' + r[0] + '</span>';
+    r[1].split(' ').slice(0, 20).forEach(function (c, i) { var we = i % 7 >= 5; html += '<b class="' + (c === '.' ? (we ? '' : 'e') : c) + '"></b>'; });
+  });
+  var bez = [2,2,1,2,2,0,0,2,2,2,1,2,0,0,1,2,1,2,1,0];
+  html += '<span class="n" style="font-weight:400;color:var(--mut);font-size:11px">Bezetting</span>';
+  bez.forEach(function (n, i) { html += '<span class="c' + (n === 1 && i === 10 ? ' k' : '') + '">' + (i % 7 >= 5 ? '–' : n) + '</span>'; });
+  R.innerHTML = html;
+})();
+(function () {
+  var REPO = 'AchimPieters/WorkforcePlanner-releases';
+  var DICT = {
+    en: { dlWin: 'Download for Windows', dlMac: 'Download for Mac', ver: 'Version {v} · {d}', mac: ' · Choose the version that fits your Mac below.', fail: 'Could not fetch the latest version; the buttons open the releases page.', none: 'The first version will be available here soon.', loc: 'en-GB', title: 'Workforce Planner – Planning, made calm.', dl: 'Download' },
+    nl: { dlWin: 'Download voor Windows', dlMac: 'Download voor Mac', ver: 'Versie {v} · {d}', mac: ' · Kies hieronder de versie die bij jouw Mac past.', fail: 'Kon de nieuwste versie niet ophalen; de knoppen openen de releases-pagina.', none: 'De eerste versie verschijnt hier binnenkort.', loc: 'nl-NL', title: 'Workforce Planner – Planning, rustig geregeld.', dl: 'Download' }
+  };
+  var lang = 'en', state = { v: null, d: null, ok: null };
+  var ua = navigator.userAgent || '', win = /Windows/i.test(ua), mac = /Macintosh|Mac OS X/i.test(ua);
+  var els = [].slice.call(document.querySelectorAll('[data-nl]'));
+  els.forEach(function (e) { e.setAttribute('data-en', e.innerHTML); });
+  function zet(l) {
+    lang = l; var D = DICT[l];
+    els.forEach(function (e) { e.innerHTML = l === 'nl' ? e.getAttribute('data-nl') : e.getAttribute('data-en'); });
+    document.documentElement.lang = l; document.title = D.title;
+    [].forEach.call(document.querySelectorAll('.taal button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
+    knoppen(); regel();
+    try { localStorage.setItem('wfp-lang', l); } catch (e) {}
+  }
+  [].forEach.call(document.querySelectorAll('.taal button'), function (b) { b.onclick = function () { zet(b.getAttribute('data-l')); }; });
+  if (win) { document.getElementById('k-win').classList.add('uit'); document.getElementById('d-win').open = true; }
+  if (mac) { document.getElementById('k-arm').classList.add('uit'); document.getElementById('k-x64').classList.add('uit'); document.getElementById('d-mac').open = true; }
+  var A = {};
+  function knoppen() {
+    var h = document.getElementById('hoofdknop'), D = DICT[lang];
+    if (win && A.win) { h.href = A.win.browser_download_url; h.textContent = D.dlWin; }
+    else if (mac) { h.href = '#download'; h.textContent = D.dlMac; }
+    else { h.href = '#download'; h.textContent = D.dl; }
+  }
+  function regel() {
+    var D = DICT[lang], t = document.getElementById('versie');
+    if (state.ok === false) { t.textContent = D.fail; return; }
+    if (state.ok === 'none') { t.textContent = D.none; return; }
+    if (!state.v) return;
+    var d = state.d ? new Date(state.d).toLocaleDateString(D.loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    t.textContent = D.ver.replace('{v}', state.v).replace('{d}', d).replace(/ · $/, '') + (mac ? D.mac : '');
+  }
+  var mb = function (n) { return (n / 1048576).toFixed(0) + ' MB'; };
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { if (r.status === 404) { state.ok = 'none'; regel(); return null; } if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      if (!j) return;
+      var vind = function (re) { return (j.assets || []).filter(function (a) { return re.test(a.name); })[0]; };
+      var geldig = function (a) { return a && /^https:\/\/github\.com\/AchimPieters\/WorkforcePlanner-releases\//.test(a.browser_download_url); };
+      var X = { win: vind(/win-x64\.exe$/i), arm: vind(/mac-arm64\.dmg$/i), x64: vind(/mac-x64\.dmg$/i) };
+      Object.keys(X).forEach(function (k) {
+        if (!geldig(X[k])) return; A[k] = X[k];
+        document.querySelector('a.knop[data-k="' + k + '"]').href = X[k].browser_download_url;
+        document.querySelector('.grootte[data-k="' + k + '"]').textContent = mb(X[k].size);
+      });
+      state.v = String(j.tag_name || '').replace(/^v/i, ''); state.d = j.published_at; state.ok = true;
+      if (j.body) { document.getElementById('nieuw').textContent = j.body; document.getElementById('nieuw-versie').textContent = state.v; document.getElementById('nieuw-sectie').classList.remove('verberg'); }
+      knoppen(); regel();
+    })
+    .catch(function () { state.ok = false; regel(); });
+  var bewaard = null; try { bewaard = localStorage.getItem('wfp-lang'); } catch (e) {}
+  var q = /[?&]lang=(nl|en)/.exec(location.search); if (q) bewaard = q[1];
+  if (!bewaard && /^nl/i.test(navigator.language || '')) bewaard = 'nl';
+  zet(bewaard === 'nl' ? 'nl' : 'en'); knoppen();
+  var items = [].slice.call(document.querySelectorAll('.r'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('zicht'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    items.forEach(function (i) { io.observe(i); });
+  } else items.forEach(function (i) { i.classList.add('zicht'); });
+})();
+</script>
+</body>
+</html>
