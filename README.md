@@ -1,4 +1,4 @@
-# Workforce Planner
+# WorkFlow
 
 Personeelsplanning, bezetting, verlof en PDF-roosters (macOS en Windows).
 
